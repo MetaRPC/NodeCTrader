@@ -10,7 +10,7 @@ Read accounts, stream prices and trade on cTrader from any Node.js app. You talk
 
 ## Install
 
-Node.js 18 or newer. Install from GitHub:
+Node.js 18 or newer. In the folder of your project, install from GitHub (you need git):
 
 ```bash
 npm install github:MetaRPC/NodeCTrader
@@ -59,7 +59,16 @@ async function main() {
 main().catch((e) => { console.error(e.code ?? e.name, e.message); process.exitCode = 1; });
 ```
 
-Run the examples from a clone of this repository (run `npm install` first):
+Save the quick start as `quickstart.js` and run `node quickstart.js`.
+
+To run the examples:
+
+```bash
+git clone https://github.com/MetaRPC/NodeCTrader.git
+cd NodeCTrader
+npm install
+node examples/quickstart.js
+```
 
 | Command | What it does |
 | :-- | :-- |
@@ -71,7 +80,9 @@ Run the examples from a clone of this repository (run `npm install` first):
 They read `CTRADER_ACCESS_TOKEN`. Without it they use the browser.
 The API key comes from `MRPC_API_KEY`.
 
-**Ctrl+C** (and SIGTERM) stops an example at its next step, and it still disconnects. `trading.js` buys nothing when you press it before the buy. After the buy it tries once to close the position. It prints a warning when a position or a connection may still be open. Your own program needs such a handler too: Node.js skips `finally` on Ctrl+C. Windows can end a program without any signal (Task Manager); then nothing is closed.
+**Ctrl+C** (and SIGTERM) stops an example at its next step, and it still disconnects. `trading.js` buys nothing when you press it before the buy. After the buy it tries once to close the position. It prints a warning when a position or a connection may still be open. Your own program needs such a handler too: Node.js skips `finally` on Ctrl+C.
+
+**Closing the window** leaves little time: Windows ends the program about 5 seconds later, whatever it does. The examples then print the warnings first, send the close, and disconnect when it is answered or after 2 seconds. When the broker is slow, a position or a connection can stay open. A program that is ended without any signal (Task Manager, `kill -9`, power loss) closes nothing.
 
 ## Trial
 
@@ -96,7 +107,7 @@ Without a key the SDK uses `TRIAL`, and `account.isTrial` is true. A trial lasts
 - cTrader does not accept a stop loss or take profit on a market order. Open the position, then call `protect`.
 - Passing a refresh token to `authenticateWithTokens` uses it up. Your copies of both tokens stop working.
 - A refused trade is a normal command with `state` `REJECTED` and an `errorCode`. It is not an exception.
-- **Netting accounts:** an order can change a position you already have. `buyMarketAndWait` tells you with `kind` and `filled`. Close only `filled` units.
+- **Netting accounts:** an order can change a position you already have. `buyMarketAndWait` tells you with `kind` and `filled`. Close only `filled` units. Without `filled` nobody can tell which units are yours.
 - Streams give a slow loop the newest state, not old events.
 - Reads are retried up to twice when the service is briefly unavailable. Streams subscribe again by themselves.
 - Errors are `ApiException`. Its `code` holds a stable reason such as `TERMINAL_INSTANCE_NOT_FOUND`.

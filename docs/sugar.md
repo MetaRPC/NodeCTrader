@@ -1,6 +1,9 @@
 # CTraderSugar
 
 ```ts
+import { CTraderAccount, CTraderSugar } from '@metarpc/nodectrader';
+
+const account = new CTraderAccount({ apiKey: process.env.MRPC_API_KEY });
 const sugar = new CTraderSugar(account); // or a CTraderService
 ```
 

@@ -18,7 +18,7 @@ try {
   console.log(signIn.authorizeUrl); // open this in your own browser
   await account.completeBrowserSignIn(signIn);
   for (const a of account.accounts) console.log(a.accountId, a.accountNumber, a.name, a.live ? 'LIVE' : 'demo');
-  await account.connect(chosenAccountId); // let the user choose
+  await account.connect('the_account_id'); // let the user choose
 
   const service = new CTraderService(account);
   console.log(await service.balance());        // '10000.00' or undefined
